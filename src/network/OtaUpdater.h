@@ -23,6 +23,7 @@ class OtaUpdater {
     OOM_ERROR,
     WRONG_DEVICE_ERROR,
     TOO_LARGE_ERROR,
+    RETRO_PROTECTED_ERROR,  // the slot an update would go to holds RetroComputer
   };
 
   size_t getOtaSize() const { return otaSize; }

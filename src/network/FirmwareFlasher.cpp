@@ -12,6 +12,7 @@
 #include <cstring>
 #include <memory>
 
+#include "../util/RetroSlot.h"
 #include "FirmwareBoardTag.h"
 #include "OtaBootSwitch.h"
 #include "UpdateSlot.h"
@@ -66,6 +67,8 @@ const char* resultName(Result r) {
       return "WRITE_FAIL";
     case Result::OTADATA_FAIL:
       return "OTADATA_FAIL";
+    case Result::RETRO_PROTECTED:
+      return "RETRO_PROTECTED";
   }
   return "?";
 }
@@ -281,6 +284,12 @@ Result flashFromSdPath(const char* sdPath, ProgressCb onProgress, void* ctx, boo
   if (!dest) {
     LOG_ERR("FLASH", "no next-update partition");
     return Result::NO_PARTITION;
+  }
+
+  // The next-update slot is RetroComputer's on a device that carries both.
+  if (retro_slot::holdsRetro(dest)) {
+    LOG_ERR("FLASH", "'%s' holds RetroComputer -- refusing to overwrite it", dest->label);
+    return Result::RETRO_PROTECTED;
   }
 
   // When the caller already ran validateImageFile() against this same partition

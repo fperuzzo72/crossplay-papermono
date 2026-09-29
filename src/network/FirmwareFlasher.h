@@ -32,6 +32,7 @@ enum class Result {
   ERASE_FAIL,
   WRITE_FAIL,
   OTADATA_FAIL,
+  RETRO_PROTECTED,  // the next-update slot holds RetroComputer (util/RetroSlot.h)
 };
 
 // Progress callback: called after every chunk write. `written`/`total` are bytes.
