@@ -35,6 +35,9 @@
 #include "toybattle/ToyBattleActivity.h"
 #include "trivia/TriviaActivity.h"
 #include "ui/ToyboxIcons.h"
+#if CROSSPLAY_RETRO_SLOT
+#include "retro/RetroActivity.h"
+#endif
 #include "wallpapers/WallpapersActivity.h"
 #include "wavelength/WavelengthActivity.h"
 #include "xkcd/XkcdActivity.h"
@@ -74,6 +77,11 @@ constexpr shelf::Item kApps[] = {
     {"GET BOOKS", &icon_getbooks_32, &OpdsBookBrowserActivity::create},
     {"INSTAPAPER", &icon_instapaper_32, &InstapaperActivity::create},
     {"WALLPAPERS", &icon_wallpapers_32, &WallpapersActivity::create},
+#if CROSSPLAY_RETRO_SLOT
+    // The other app slot's RetroComputer (util/RetroSlot.h). Uses the APPS icon:
+    // a new one means regenerating ui/ToyboxIcons.h, for a row most builds omit.
+    {"RETROCOMPUTER", &icon_apps_32, &RetroActivity::create},
+#endif
 };
 
 // The two rows Home grows, in reading order. Titles are Title Case because

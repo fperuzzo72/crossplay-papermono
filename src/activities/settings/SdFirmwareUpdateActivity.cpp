@@ -7,6 +7,7 @@
 #include <Logging.h>
 #include <esp_ota_ops.h>
 
+#include "../../util/RetroSlot.h"
 #include "MappedInputManager.h"
 #include "activities/home/FileBrowserActivity.h"
 #include "activities/util/ConfirmationActivity.h"
@@ -98,6 +99,12 @@ bool SdFirmwareUpdateActivity::validateFirmware() {
     LOG_ERR("FW", "no next-update partition available");
     errorMessage = tr(STR_INVALID_FIRMWARE);
     noteRefused("no_partition");
+    return false;
+  }
+  if (retro_slot::holdsRetro(dest)) {
+    LOG_ERR("FW", "'%s' holds RetroComputer -- refusing", dest->label);
+    errorMessage = "RetroComputer is in the other app slot; update over USB.";
+    noteRefused("retro_protected");
     return false;
   }
   const size_t partitionLimit = dest->size;

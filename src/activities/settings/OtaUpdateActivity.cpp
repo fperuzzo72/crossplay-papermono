@@ -197,9 +197,13 @@ void OtaUpdateActivity::runUpdateInstall() {
     devreport::noteOtaFailed(devreport::otaErrorName(res));
     {
       RenderLock lock(*this);
+      // Untranslated, like the shelf's row titles: a message only a device
+      // carrying RetroComputer can ever show.
       failedDetail = res == OtaUpdater::WRONG_DEVICE_ERROR ? tr(STR_FIRMWARE_WRONG_DEVICE)
                      : res == OtaUpdater::TOO_LARGE_ERROR  ? tr(STR_FIRMWARE_TOO_LARGE)
-                                                           : nullptr;
+                     : res == OtaUpdater::RETRO_PROTECTED_ERROR
+                         ? "RetroComputer is in the other app slot; update over USB."
+                         : nullptr;
       state = FAILED;
     }
     requestUpdate();

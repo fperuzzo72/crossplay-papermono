@@ -1,5 +1,7 @@
 #include "OtaUpdater.h"
 
+#include "../util/RetroSlot.h"
+
 // clang-format off
 // HttpDownloader.h pulls Arduino/SdFat, whose macros collide with lwip's
 // ip4_addr.h unless seen first. Pin this order; clang-format would otherwise sort
@@ -178,6 +180,12 @@ OtaUpdater::OtaUpdaterError OtaUpdater::installUpdate(ProgressCallback onProgres
   if (!updatePartition) {
     LOG_ERR("OTA", "No OTA partition available");
     return INTERNAL_UPDATE_ERROR;
+  }
+
+  // On a device that carries RetroComputer, that is where this would go.
+  if (retro_slot::holdsRetro(updatePartition)) {
+    LOG_ERR("OTA", "'%s' holds RetroComputer -- refusing to overwrite it", updatePartition->label);
+    return RETRO_PROTECTED_ERROR;
   }
 
   // A device keeps whatever partition table it was installed with: an OTA
